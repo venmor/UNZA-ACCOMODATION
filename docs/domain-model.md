@@ -75,6 +75,164 @@ User may be:
 
 ---
 
+## PATCH: Tenant-First User Model
+
+### Purpose
+
+CampusStay is a Student-First Accommodation Platform, not a Student-Only Platform.
+
+The platform must support:
+
+* Students
+* Working Professionals
+* Graduates
+* General Renters
+
+without requiring future architectural redesign.
+
+---
+
+### Entity: User
+
+#### User Classification
+
+Every user seeking accommodation shall be modeled as a Tenant.
+
+Tenant is the primary platform accommodation consumer.
+
+---
+
+### Tenant Persona
+
+Attribute:
+
+```text
+tenantPersona
+```
+
+Possible Values:
+
+```text
+STUDENT
+
+PROFESSIONAL
+
+GRADUATE
+
+GENERAL
+```
+
+---
+
+### Tenant Profile Attributes
+
+Additional attributes:
+
+```text
+tenantPersona
+
+institutionName
+
+studentNumber
+
+programOfStudy
+
+occupation
+
+employerName
+```
+
+---
+
+### Validation Rules
+
+#### STUDENT
+
+May provide:
+
+```text
+institutionName
+
+studentNumber
+
+programOfStudy
+```
+
+Institution information may be optional unless required by future verification policies.
+
+---
+
+#### PROFESSIONAL
+
+May provide:
+
+```text
+occupation
+
+employerName
+```
+
+---
+
+#### GRADUATE
+
+May provide:
+
+```text
+institutionName
+
+occupation
+```
+
+---
+
+#### GENERAL
+
+No educational information required.
+
+---
+
+### Design Principle
+
+Users must never be forced to register as students.
+
+The platform shall support both:
+
+```text
+Student Accommodation
+
+General Rental Accommodation
+```
+
+while maintaining a student-first business strategy.
+
+---
+
+### Analytics Classification
+
+Tenant Persona shall be available to:
+
+```text
+Search
+
+Recommendations
+
+Forecasting
+
+Reporting
+
+Analytics
+
+Marketing Segmentation
+```
+
+---
+
+### Future Expansion
+
+Additional tenant personas may be introduced without redesigning the core User entity.
+
+
 # Entity: Student
 
 ## Attributes
@@ -400,6 +558,55 @@ Possible Values:
 
 * advanceMonthsRequired
 * minimumStayMonths
+
+### Audience Classification
+
+Attribute:
+
+```text
+targetTenantAudience
+```
+
+Possible Values:
+
+```text
+STUDENT_ONLY
+
+PROFESSIONAL_ONLY
+
+GENERAL_ONLY
+
+MIXED
+```
+
+---
+
+Purpose:
+
+Allows landlords to specify intended tenant audience while enabling CampusStay to remain Student-First rather than Student-Only.
+
+---
+
+### Relationship To Occupancy Category
+
+occupancyCategory controls who is allowed.
+
+targetTenantAudience controls who the property is marketed towards.
+
+Example:
+
+```text
+Occupancy Category:
+MIXED_OCCUPANCY
+
+Target Audience:
+STUDENT_ONLY
+```
+
+Meaning:
+
+Property can legally accept multiple tenant types but is primarily marketed to students.
+
 
 ### Facilities
 

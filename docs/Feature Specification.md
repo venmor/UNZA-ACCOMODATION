@@ -135,6 +135,97 @@ The platform should:
 
 ---
 
+## PATCH: Tenant Registration & Persona Selection
+
+### Purpose
+
+CampusStay supports both student and non-student tenants.
+
+The platform remains Student-First but must not require all users to be students.
+
+---
+
+### Registration Flow
+
+Users registering as accommodation seekers shall select:
+
+```text
+Tenant Type
+```
+
+Available Options:
+
+```text
+Student
+
+Working Professional
+
+Graduate
+
+General Renter
+```
+
+---
+
+### Dynamic Registration Fields
+
+#### Student
+
+Display:
+
+```text
+Institution Name
+
+Student Number (Optional)
+
+Program Of Study
+```
+
+---
+
+#### Working Professional
+
+Display:
+
+```text
+Occupation
+
+Employer Name (Optional)
+```
+
+---
+
+#### Graduate
+
+Display:
+
+```text
+Institution Name
+
+Occupation
+```
+
+---
+
+#### General Renter
+
+No educational fields required.
+
+---
+
+### Design Principle
+
+The platform must never force users to identify as students.
+
+Student-specific information is only requested when applicable.
+
+---
+
+### Future Expansion
+
+Additional tenant categories may be introduced without redesigning registration.
+
+
 # 4. Authentication System
 
 ## Student Registration
@@ -649,6 +740,103 @@ System sends reminders every 7 days requesting landlords to confirm availability
 
 ---
 
+## PATCH: Tenant Audience Search Filters
+
+### Purpose
+
+Support both student-focused and general rental searches.
+
+---
+
+### Audience Filters
+
+Users may filter properties by:
+
+```text
+Student Friendly
+
+Professional Friendly
+
+General Rental
+
+Mixed Audience
+```
+
+---
+
+### Occupancy Filters
+
+Users may filter by:
+
+```text
+Students Only
+
+Working Professionals Only
+
+Mixed Occupancy
+```
+
+---
+
+### Lifestyle Filters
+
+Users may filter by:
+
+```text
+Landlord Lives On Property
+
+Private Facilities
+
+Shared Facilities
+
+Self Contained
+```
+
+---
+
+### Location Filters
+
+Location filtering shall support:
+
+```text
+Near Campus
+
+Near Business District
+
+Near Landmark
+
+Near Shopping Mall
+
+Near Workplace
+```
+
+---
+
+### Examples
+
+Student Search:
+
+```text
+Near UNZA
+
+Student Friendly
+
+1 Month Advance
+```
+
+---
+
+Professional Search:
+
+```text
+Near CBD
+
+Professional Friendly
+
+Self Contained
+```
+
+
 # 14. Subscription System
 
 ## Free Tier
@@ -1037,6 +1225,78 @@ Estimate:
 * Payment History
 
 ---
+
+
+## PATCH: Persona-Aware Recommendations
+
+### Purpose
+
+Improve recommendation quality for different tenant groups.
+
+---
+
+Recommendation engine shall consider:
+
+```text
+Tenant Persona
+
+Budget
+
+Location Preference
+
+Search History
+
+Reservation History
+```
+
+---
+
+### Student Recommendations
+
+Prioritize:
+
+```text
+Campus Proximity
+
+Student Occupancy
+
+Budget Accommodation
+```
+
+---
+
+### Professional Recommendations
+
+Prioritize:
+
+```text
+Business District Proximity
+
+Privacy
+
+Self Contained Units
+```
+
+---
+
+### General Renters
+
+Prioritize:
+
+```text
+Area Preferences
+
+Budget
+
+Property Features
+```
+
+---
+
+### Design Principle
+
+Recommendations must adapt to user needs while maintaining a student-first experience.
+
 
 ## Multi-University Expansion
 
